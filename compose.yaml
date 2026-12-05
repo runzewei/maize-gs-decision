@@ -1,49 +1,110 @@
-name: maizegs-full
 services:
   app:
     image: ${GS_IMAGE:-runzewei/maize-gs-decision:1.0.0-beta.2-full-v3}
+    pull_policy: never
     platform: linux/amd64
-    user: "${GS_UID:?请运行 setup.py}:${GS_GID:?请运行 setup.py}"
+    user: "${GS_UID:?请先运行 python3 manage.py init}:${GS_GID:?请先运行 python3 manage.py init}"
+    entrypoint: [bash, /opt/app/deployment/clean_workspace/entrypoint.sh]
+    command: [web]
+    working_dir: /opt/app
     init: true
     read_only: true
-    working_dir: /opt/app
     environment:
       HOME: /tmp/maizegs-home
       MPLCONFIGDIR: /tmp/maizegs-home/matplotlib
       HF_HOME: /tmp/maizegs-home/huggingface
       GS_CONVERSATION_DIR: /workspace/home/conversations
+      GS_KNOWLEDGE_DIR: /workspace/home/knowledge
+      GS_TRAIT_DICTIONARY: /workspace/home/trait_dictionary.json
+      GS_WEB_HOST: "0.0.0.0"
+      GS_WEB_AUTH_MODE: local
       HF_HUB_OFFLINE: "1"
       TRANSFORMERS_OFFLINE: "1"
       CUDA_VISIBLE_DEVICES: ""
       ANONYMIZED_TELEMETRY: "False"
-    tmpfs:
-      - /tmp
+      GS_LLM_API_BASE: ${GS_LLM_API_BASE:-https://api.deepseek.com}
+      GS_LLM_MODEL: ${GS_LLM_MODEL:-}
+      GS_LLM_API_KEY: ${GS_LLM_API_KEY:-}
+      SERPAPI_API_KEY: ${SERPAPI_API_KEY:-}
+      WOS_API_KEY: ${WOS_API_KEY:-}
+      NCBI_API_KEY: ${NCBI_API_KEY:-}
+      HTTP_PROXY: ${HTTP_PROXY:-}
+      HTTPS_PROXY: ${HTTPS_PROXY:-}
+      ALL_PROXY: ${ALL_PROXY:-}
+      NO_PROXY: ${NO_PROXY:-127.0.0.1,localhost}
+    tmpfs: [/tmp]
     volumes:
       - type: bind
-        source: ${GS_HOME_DIR:-./maizegs-home}
+        source: ./source
+        target: /opt/app
+        bind: {create_host_path: false}
+      - type: bind
+        source: ./dev-home
         target: /workspace/home
         bind: {create_host_path: false}
       - type: bind
-        source: ${GS_DATA_DIR:-./data}
+        source: ./dev-data
         target: /workspace/data
         bind: {create_host_path: false}
       - type: bind
-        source: ${GS_DATA_DIR:-./data}/00_input
+        source: ./dev-data/00_input
         target: /opt/app/00_input
         bind: {create_host_path: false}
       - type: bind
-        source: ${GS_DATA_DIR:-./data}/runs
+        source: ./dev-data/runs
         target: /opt/app/runs
         bind: {create_host_path: false}
       - type: bind
-        source: ${GS_DATA_DIR:-./data}/results
+        source: ./dev-data/results
         target: /opt/app/results
         bind: {create_host_path: false}
       - type: bind
-        source: ${GS_HOME_DIR:-./maizegs-home}/vector_db
+        source: ./dev-home/vector_db
         target: /opt/app/knowledge/vector_db
         bind: {create_host_path: false}
-    ports:
-      - "127.0.0.1:${GS_PORT:-18505}:8501"
-    stop_grace_period: 60s
+    ports: ["127.0.0.1:${GS_DEV_PORT:-18507}:8501"]
+    depends_on: [code-runner]
     restart: unless-stopped
+    stop_grace_period: 60s
+
+  code-runner:
+    image: ${GS_IMAGE:-runzewei/maize-gs-decision:1.0.0-beta.2-full-v3}
+    pull_policy: never
+    platform: linux/amd64
+    user: "0:0"
+    entrypoint: [/opt/conda/envs/maize_gs_decision/bin/python, -m, decision.code_manager]
+    working_dir: /runner
+    healthcheck:
+      test: [CMD, /opt/conda/envs/maize_gs_decision/bin/python, -c, "import json,time; d=json.load(open('/jobs/health.json')); assert d.get('state')=='ready' and d.get('transport')=='exec-stream-v1' and time.time()-d.get('heartbeat',0)<90"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    init: true
+    read_only: true
+    network_mode: none
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER]
+    security_opt: [no-new-privileges:true]
+    environment:
+      PYTHONPATH: /runner
+      PYTHONDONTWRITEBYTECODE: "1"
+      GS_RUN_UID: ${GS_UID:?请先初始化工作区}
+      GS_RUN_GID: ${GS_GID:?请先初始化工作区}
+    volumes:
+      - type: bind
+        source: ./source
+        target: /runner
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ./dev-home/code_jobs
+        target: /jobs
+        bind: {create_host_path: false}
+      - type: bind
+        source: /var/run/docker.sock
+        target: /var/run/docker.sock
+        bind: {create_host_path: false}
+    tmpfs: [/tmp]
+    restart: unless-stopped
+    stop_grace_period: 45s

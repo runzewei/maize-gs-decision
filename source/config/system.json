@@ -1,0 +1,5 @@
+{
+  "version": "1.1.0",
+  "stages": ["01_genotype_qc", "02_genotype_statistics", "03_population_pca", "04_phenotype_qc", "05_environment_qc", "06_heritability", "07_gwas", "08_prediction", "09_decision_report"],
+  "prediction_config": "pipeline/scripts/08_prediction/config/config.json"
+}

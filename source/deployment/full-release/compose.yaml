@@ -1,0 +1,49 @@
+name: maizegs-full
+services:
+  app:
+    image: ${GS_IMAGE:-runzewei/maize-gs-decision:1.0.0-beta.2-full-v3}
+    platform: linux/amd64
+    user: "${GS_UID:?请运行 setup.py}:${GS_GID:?请运行 setup.py}"
+    init: true
+    read_only: true
+    working_dir: /opt/app
+    environment:
+      HOME: /tmp/maizegs-home
+      MPLCONFIGDIR: /tmp/maizegs-home/matplotlib
+      HF_HOME: /tmp/maizegs-home/huggingface
+      GS_CONVERSATION_DIR: /workspace/home/conversations
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      CUDA_VISIBLE_DEVICES: ""
+      ANONYMIZED_TELEMETRY: "False"
+    tmpfs:
+      - /tmp
+    volumes:
+      - type: bind
+        source: ${GS_HOME_DIR:-./maizegs-home}
+        target: /workspace/home
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${GS_DATA_DIR:-./data}
+        target: /workspace/data
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${GS_DATA_DIR:-./data}/00_input
+        target: /opt/app/00_input
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${GS_DATA_DIR:-./data}/runs
+        target: /opt/app/runs
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${GS_DATA_DIR:-./data}/results
+        target: /opt/app/results
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${GS_HOME_DIR:-./maizegs-home}/vector_db
+        target: /opt/app/knowledge/vector_db
+        bind: {create_host_path: false}
+    ports:
+      - "127.0.0.1:${GS_PORT:-18505}:8501"
+    stop_grace_period: 60s
+    restart: unless-stopped

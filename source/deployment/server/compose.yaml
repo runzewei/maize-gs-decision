@@ -1,0 +1,34 @@
+name: maizegs
+services:
+  hub:
+    build:
+      context: ../..
+      dockerfile: deployment/server/Dockerfile.hub
+    image: maizegs-hub:local
+    env_file: .env
+    environment:
+      DOCKER_HOST: unix:///var/run/docker.sock
+    volumes:
+      - hub_data:/srv/jupyterhub/data
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks:
+      - maizegs_network
+    restart: unless-stopped
+  gateway:
+    image: caddy:2.9.1
+    env_file: .env
+    ports:
+      - "${GS_HTTPS_PORT:-8501}:8501"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./certs:/certs:ro
+    networks:
+      - maizegs_network
+    depends_on:
+      - hub
+    restart: unless-stopped
+volumes:
+  hub_data:
+networks:
+  maizegs_network:
+    name: maizegs_network

@@ -1,0 +1,12 @@
+.git
+release
+00_input
+models
+knowledge/papers
+knowledge/parsed
+knowledge/vector_db
+results
+runs
+__pycache__
+*.pyc
+*.zip

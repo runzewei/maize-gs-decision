@@ -1,0 +1,8 @@
+# Install in the maize_gs_decision environment; model files are stored under models/bge-m3.
+chromadb>=0.5,<2
+sentence-transformers>=3,<6
+PyMuPDF>=1.24,<2
+huggingface_hub>=0.34
+socksio>=1.0,<2  # Required when the server uses a SOCKS proxy.
+# Optional neural reranking: FlagEmbedding>=1.3,<2
+# Optional PDF layout parsing: install MinerU separately and use --parser mineru.

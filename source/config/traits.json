@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "density_unit": "株/亩",
+  "traits": {
+    "YD": {
+      "name_zh": "产量",
+      "name_en": "Yield",
+      "unit": null,
+      "method": null,
+      "direction": "higher",
+      "target_range": null
+    },
+    "PH": {
+      "name_zh": "株高",
+      "name_en": "Plant height",
+      "unit": null,
+      "method": null,
+      "direction": "target_range",
+      "target_range": null
+    },
+    "EH": {
+      "name_zh": "穗位高",
+      "name_en": "Ear height",
+      "unit": null,
+      "method": null,
+      "direction": "lower",
+      "target_range": null
+    },
+    "ED": {
+      "name_zh": "穗粗",
+      "name_en": "Ear diameter",
+      "unit": "cm",
+      "method": "10个代表性果穗横向叠加的平均值",
+      "direction": "unspecified",
+      "target_range": null
+    },
+    "EL": {
+      "name_zh": "穗长",
+      "name_en": "Ear length",
+      "unit": "cm",
+      "method": "10个代表性果穗纵向最长距离的平均值",
+      "direction": "unspecified",
+      "target_range": null
+    },
+    "FL": {
+      "name_zh": "结实长",
+      "name_en": "Fruit length",
+      "unit": "cm",
+      "method": "10个代表性果穗实际籽粒生长长度的平均值",
+      "direction": "unspecified",
+      "target_range": null
+    },
+    "RNPE": {
+      "name_zh": "穗行数",
+      "name_en": "Row number per ear",
+      "unit": "行/穗",
+      "method": "10个代表性果穗中部籽粒行数的平均值",
+      "direction": "unspecified",
+      "target_range": null
+    },
+    "KPR": {
+      "name_zh": "行粒数",
+      "name_en": "Kernel number per row",
+      "unit": "粒/行",
+      "method": "10个代表性果穗其中一行籽粒数的平均值",
+      "direction": "unspecified",
+      "target_range": null
+    },
+    "HWG": {
+      "name_zh": "百粒重",
+      "name_en": "Hundred-grain weight",
+      "unit": null,
+      "method": "100粒籽粒的重量；取样、重复及水分口径待登记",
+      "direction": "unspecified",
+      "target_range": null
+    }
+  }
+}

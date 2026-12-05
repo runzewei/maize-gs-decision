@@ -1,0 +1,8 @@
+name: runze_gwas
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - r-base=4.4
+  - r-data.table
+  - r-circlize

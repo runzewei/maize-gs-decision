@@ -1,0 +1,10 @@
+# Maintainers only. End users only need compose.yaml and .env.
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      additional_contexts:
+        app_source: ./.build/source
+      args:
+        BASE_IMAGE: ${GS_BUILD_BASE_IMAGE:-maizegs-dev:baseline-20261028-165347}

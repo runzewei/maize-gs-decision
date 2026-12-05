@@ -1,0 +1,8 @@
+services:
+  app:
+    # Tests pass temporary workspace roots; don't redirect them into dev-home.
+    entrypoint: [env, -u, GS_CONVERSATION_DIR, -u, GS_TRAIT_DICTIONARY, bash, /opt/app/deployment/development/start.sh]
+    volumes:
+      # Unit tests use synthetic fixtures, not the persistent literature DB.
+      - type: tmpfs
+        target: /opt/app/knowledge/vector_db

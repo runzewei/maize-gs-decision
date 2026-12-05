@@ -1,0 +1,8 @@
+{
+  "version": "38.22",
+  "base": "38.21",
+  "targeted_tests_passed": {"offline_excel_and_existing_engine": 2, "controls_and_environment_recovery": 45, "script_repair": 6, "runtime_and_installer": 12},
+  "upgrade_preflight": "Passed against the extracted 38.21 source tree.",
+  "excel_test": "In a subprocess hiding the installed openpyxl and et_xmlfile, the job runner imported both from the release archive, wrote a real workbook, read it through pandas.read_excel(header=None, dtype=str), and verified its TSV output.",
+  "limits": "Docker and production data were not exercised locally. deploy.sh runs an additional pandas workbook round trip in the deployed code-runner."
+}

@@ -1,0 +1,79 @@
+name: maizegs-release
+services:
+  app:
+    image: ${GS_IMAGE:-maizegs:1.0.0-beta.1}
+    platform: linux/amd64
+    user: "${GS_UID:?请先运行 setup_deployment.py}:${GS_GID:?请先运行 setup_deployment.py}"
+    init: true
+    read_only: true
+    working_dir: /opt/app
+    environment:
+      HOME: /tmp/maizegs-home
+      MPLCONFIGDIR: /tmp/maizegs-home/matplotlib
+      HF_HOME: /tmp/maizegs-home/huggingface
+      GS_CONVERSATION_DIR: /workspace/home/conversations
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      CUDA_VISIBLE_DEVICES: ""
+      ANONYMIZED_TELEMETRY: "False"
+    tmpfs:
+      - /tmp
+    ports:
+      - "127.0.0.1:${GS_PORT:-18503}:8501"
+    volumes:
+      - type: bind
+        source: ${GS_HOME_DIR:-./maizegs-home}
+        target: /workspace/home
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${GS_DATA_DIR:-./data}
+        target: /workspace/data
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${GS_DATA_DIR:-./data}/00_input
+        target: /opt/app/00_input
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${GS_DATA_DIR:-./data}/runs
+        target: /opt/app/runs
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${GS_DATA_DIR:-./data}/results
+        target: /opt/app/results
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${GS_HOME_DIR:-./maizegs-home}/vector_db
+        target: /opt/app/knowledge/vector_db
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${GS_RESOURCES_DIR:-./resources}/bge-m3
+        target: /opt/app/models/bge-m3
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${GS_RESOURCES_DIR:-./resources}/papers
+        target: /opt/app/knowledge/papers
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${GS_RESOURCES_DIR:-./resources}/reference
+        target: /opt/app/00_input/reference
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${GS_RESOURCES_DIR:-./resources}/prior
+        target: /opt/app/00_input/prior
+        read_only: true
+        bind:
+          create_host_path: false
+    stop_grace_period: 60s
+    restart: unless-stopped

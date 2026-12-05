@@ -1,0 +1,23 @@
+{
+  "version": "38.21",
+  "base": "38.20",
+  "tests_run": 510,
+  "passed": 501,
+  "blocked_missing_tabulate": [
+    "test_report_revision_uses_all_candidates_and_preserves_originals (test_v36.Workspace.test_report_revision_uses_all_candidates_and_preserves_originals)",
+    "test_report_revision_reuses_predictions_without_retraining (test_v3812_scope_history.History.test_report_revision_reuses_predictions_without_retraining)",
+    "test_actual_report_revision_is_idempotent_and_preserves_every_original_byte (test_v3814_breeding.ReportRevision.test_actual_report_revision_is_idempotent_and_preserves_every_original_byte)",
+    "test_changed_direction_creates_different_report_folder_without_retraining (test_v3814_breeding.ReportRevision.test_changed_direction_creates_different_report_folder_without_retraining)",
+    "test_interpretation_reads_selected_revision_without_old_rankings (test_v3814_breeding.ReportRevision.test_interpretation_reads_selected_revision_without_old_rankings)",
+    "test_truth_only_has_no_prediction_list_or_comparison (test_v3815_parent_validation.Decisions.test_truth_only_has_no_prediction_list_or_comparison)",
+    "test_actual_formal_report_outputs_both_parent_lists_and_preserves_sources (test_v3815_parent_validation.Service.test_actual_formal_report_outputs_both_parent_lists_and_preserves_sources)",
+    "test_chat_tool_dispatch_and_checkpoint_restore_actual_report (test_v3815_parent_validation.Service.test_chat_tool_dispatch_and_checkpoint_restore_actual_report)",
+    "test_truth_only_is_another_version_with_only_observed_recommendations (test_v3815_parent_validation.Service.test_truth_only_is_another_version_with_only_observed_recommendations)"
+  ],
+  "new_regression_tests_passed": 6,
+  "upgrade": "Validated 38.20 preflight, installation, repeat installation and rollback on temporary workspace. Docker lifecycle mocked.",
+  "coverage_limitations": [
+    "No production job data or hosted model tested",
+    "No Rscript available to render stage 02 plots; synthetic VCF GT counts verified."
+  ]
+}
