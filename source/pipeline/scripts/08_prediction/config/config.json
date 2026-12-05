@@ -1,0 +1,99 @@
+{
+  "seed": 20261001,
+  "train_batch": "2023",
+  "prediction_batches": [
+    "2024_v1",
+    "2024_v2"
+  ],
+  "selection_trait": "YD_6500",
+  "backend": "bglr",
+  "models": [
+    "G",
+    "GE",
+    "GXE",
+    "RKHS",
+    "GD",
+    "GP",
+    "DOM",
+    "FULL"
+  ],
+  "traits": [
+    "YD_6500",
+    "PH_6500",
+    "EH_6500"
+  ],
+  "cv": {
+    "repeats": 10,
+    "test_fraction": 0.2
+  },
+  "bglr": {
+    "n_iter": 12000,
+    "burn_in": 4000,
+    "thin": 5
+  },
+  "ridge_alpha": 10.0,
+  "rkhs_gamma": 1.0,
+  "prior_weights": null,
+  "selection_top_n": 100,
+  "explain_top_snps": 100,
+  "phenotype_columns": {
+    "offspring_id": "offspring_id",
+    "site": "site",
+    "female_id": "female_id",
+    "male_id": "male_id"
+  },
+  "environment": {
+    "base_temperature": 10.0,
+    "temperature_cap": 30.0,
+    "gdd_fractions": [
+      0,
+      0.2,
+      0.4,
+      0.6,
+      0.8,
+      1
+    ],
+    "dry_threshold": 1.0,
+    "columns": {
+      "date": "YYYYMMDD",
+      "tmax": "T2M_MAX",
+      "tmin": "T2M_MIN",
+      "tmean": "T2M",
+      "precip": "PRECTOTCORR",
+      "vpd": null,
+      "rh": "RH2M",
+      "solar": "ALLSKY_SFC_SW_DWN",
+      "wind": "WS2M",
+      "soil_root": "GWETROOT"
+    },
+    "date_format": "%Y%m%d",
+    "missing_sentinels": [
+      -999,
+      -9999
+    ]
+  },
+  "batches": {
+    "2023": {
+      "vcf": "{root}/results/01_genotype_qc/common_filtered/2023.filtered.vcf.gz",
+      "phenotype": "{root}/results/04_phenotype_qc/processed/2023.observed.tsv",
+      "weather_pattern": "{root}/00_input/environment/daily/2023/weather_2023_{site}.csv",
+      "windows": {}
+    },
+    "2024_v1": {
+      "vcf": "{root}/results/01_genotype_qc/common_filtered/2024_v1.filtered.vcf.gz",
+      "phenotype": "{root}/results/04_phenotype_qc/processed/2024_v1.observed.tsv",
+      "weather_pattern": "{root}/00_input/environment/daily/2024_v1/weather_2024_{site}.csv",
+      "windows": {}
+    },
+    "2024_v2": {
+      "vcf": "{root}/results/01_genotype_qc/common_filtered/2024_v2.filtered.vcf.gz",
+      "phenotype": "{root}/results/04_phenotype_qc/processed/2024_v2.observed.tsv",
+      "weather_pattern": "{root}/00_input/environment/daily/2024_v2/weather_2024_{site}.csv",
+      "windows": {}
+    }
+  },
+  "input_policy": "qc_outputs_v1",
+  "prior_variants": "{root}/00_input/prior/mapping/prior_snps_window_10000.tsv",
+  "prior_variant_weight": 2.0,
+  "prior_reference_version": "v3"
+}

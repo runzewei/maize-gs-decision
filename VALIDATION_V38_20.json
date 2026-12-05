@@ -1,0 +1,62 @@
+{
+  "version": "38.20",
+  "date": "2026-12-02",
+  "base_version": "38.19",
+  "status": "passed",
+  "unit_tests": 504,
+  "new_tests": 31,
+  "unit_result": "504 root tests passed in 62.891s, including previous 473 and 31 new result/reference/scope regressions.",
+  "new_tests_cover": [
+    "Exact YaL future-planting question preloads actual selected-run model genes, GO/KEGG, site-specific GWAS and annotation status before first response",
+    "More than 1200 other files cannot hide annotation tables; keyword/category pagination and bounded per-group previews",
+    "Empty table, no matching site/trait, plot-only, skipped status, unreadable/preview-budget states distinguished; valid FDR counts and model/P scope retained",
+    "Local v3 reference and GO resources available independently of FASTA; configured/used resources, gzip and bounded long-line previews",
+    "Arbitrary paths, symlink escapes, invalid IDs and unassociated runs rejected; original reference bytes preserved and isolated script snapshots verified",
+    "Existing-result questions allow read tools while preventing unrequested training; explicit derived gene-report requests run as code without retraining; no-execute remains enforced",
+    "False global no-annotation claim corrected by actually read tables; qualified local null remains; integrated-model timeout returns actual evidence"
+  ],
+  "UI_scripts": [
+    "ui_gene_evidence_smoke.py",
+    "ui_session_navigation_smoke.py",
+    "ui_operation_contract_smoke.py",
+    "ui_question_recovery_smoke.py",
+    "ui_dependency_recovery_smoke.py",
+    "ui_control_breeding_smoke.py",
+    "ui_code_smoke.py",
+    "ui_followup_smoke.py"
+  ],
+  "UI_executions": 9,
+  "UI_result": "8 distinct real Streamlit AppTest scripts passed; session navigation tested on both 1.49.1 and 1.64.0, other scripts on 1.64.0.",
+  "exact_question_UI_test": "Actual Streamlit chat input -> detached request process -> scoped run and local v3 reference preload -> one local HTTP model response intentionally denying the existing annotation flow -> correction using real synthetic result tables, visible in chat. No scientific training or reference mutation.",
+  "upgrade_result": "Actual v38.19 source fixture -> preflight -> v38.20 file update -> idempotent second install -> byte-exact source/compose rollback; conversation/results sentinels preserved; unknown manual edits rejected before stopping. Docker/process lifecycle mocked.",
+  "frozen_science": {
+    "hash_entries": 99,
+    "unchanged_previous_entries": 99,
+    "pipeline_unchanged_files": 77,
+    "note": "No changes to pipeline, model fitting, SNP-to-gene mapping or enrichment algorithms."
+  },
+  "changed_source_files": [
+    "decision/chat_app.py",
+    "decision/chat_capabilities.py",
+    "decision/agent_tools.py",
+    "decision/reference_assets.py",
+    "decision/agent_skills.py",
+    "decision/integrated_evidence.py",
+    "decision/chat_runtime.py",
+    "decision/result_evidence.py",
+    "decision/execution_intent.py",
+    "decision/code_jobs.py",
+    "decision/request_events.py"
+  ],
+  "limits": [
+    "No live user-server deployment, Docker lifecycle or live DeepSeek/provider benchmark was performed",
+    "No actual user GWAS/GO/KEGG tables or v3 reference bytes available; screenshots alone do not identify the user run genes or pathways",
+    "PDF/PNG files are inventoried; their existence does not supply numeric FDR or gene tables, and there is no arbitrary-image OCR inference",
+    "Table observations scan up to 1000000 rows with explicit partial-state reporting; full analyses use code with recorded input snapshots",
+    "Only safe configured project 00_input/reference paths are exposed; external configured paths require supported platform configuration, not a conversational permission bypass",
+    "Existing code input snapshot limits of 256MB per file and 512MB total remain; whole-genome FASTA need not be copied merely to interpret completed annotations",
+    "No causal-gene, YaL-specificity, independent prior validation or future-season yield guarantee is inferred from model explanation or enrichment"
+  ],
+  "previous_release_validation": "VALIDATION_V38_19.json",
+  "excluded_checks": "Entire legacy source/tests suite not run; root suite and named AppTest scripts only."
+}

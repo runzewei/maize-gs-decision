@@ -1,0 +1,54 @@
+{
+  "version": "38.19",
+  "date": "2026-12-01",
+  "base_version": "38.18",
+  "status": "passed",
+  "unit_tests": 473,
+  "new_tests": 29,
+  "unit_result": "473 root tests passed in 65.908 seconds, including previous 444 and 29 new regressions",
+  "new_tests_cover": [
+    "Stable active session ID through option reorder, title changes, missing/deleted rows and temporary widget cleanup",
+    "Scoped shortcuts cannot be delivered into another conversation; stale fragment identity guards",
+    "Unread reply markers, duplicate titles, query restoration and invalid/foreign query rejection",
+    "Recent-question timestamps, background/automatic answers not promoting list position, legacy history-window boundary",
+    "Stable/generated/custom titles, rename validation, archived/restored attachment bytes, legacy records without invented dates"
+  ],
+  "UI_scripts": [
+    "ui_session_navigation_smoke.py",
+    "ui_followup_smoke.py",
+    "ui_operation_contract_smoke.py",
+    "ui_question_recovery_smoke.py",
+    "ui_run_history_smoke.py",
+    "ui_upload_versions_smoke.py",
+    "ui_smoke.py"
+  ],
+  "UI_executions": 8,
+  "UI_result": "New navigation script passed on Streamlit 1.49.1 and 1.64.0; six existing AppTest scripts passed on 1.64.0.",
+  "original_bug_reproduction": "v38.18 full AppTest: continuing a 60-message older conversation and changing its title jumps to the first conversation under Streamlit 1.49.1; not reproduced for that specific title-change trigger under 1.64.0.",
+  "concurrent_request_test": "Two actual detached request subprocesses, two browser-local AppTest states, local HTTP model fixture: submit B, switch to A, submit A, finish A then B. Each answer stays in its originating history; selection stays A until explicit switch.",
+  "legacy_UI_limitation": "Streamlit 1.49.1 AppTest cannot serialize file-enabled chat_input. Its concurrent submissions use the actual session-scoped shortcut path into the same enqueue code. 1.64.0 uses native chat_input.",
+  "upgrade_result": "Actual v38.18 source fixture -> preflight -> v38.19 file update -> idempotent second update -> byte-exact source/compose rollback. Original conversation and results sentinels preserved; unknown manual edit rejected before stopping service. Docker/process lifecycle mocked.",
+  "frozen_science": {
+    "hash_entries": 99,
+    "unchanged_previous_entries": 99,
+    "pipeline_unchanged_files": 77,
+    "pipeline": "Every original source/pipeline file byte-identical to v38.18"
+  },
+  "changed_source_files": [
+    "decision/chat_app.py",
+    "decision/chat_navigation.py",
+    "decision/conversations.py",
+    "decision/dataset_dialogue.py",
+    "decision/chat_sessions.py"
+  ],
+  "limits": [
+    "No live production deployment, Docker lifecycle or browser session on the user server was tested",
+    "No live DeepSeek/provider completion benchmark; HTTP fixtures used for asynchronous request tests",
+    "No user genotype/phenotype/control file analysis performed; scientific algorithms and result directories unchanged",
+    "Existing 60-message persistence window is retained; no full-history capacity expansion in this patch",
+    "Old records without activity timestamps retain original relative order until a new user message is saved",
+    "Unread reply markers are browser-local; refreshing does not label all historical replies unread"
+  ],
+  "previous_release_validation": "VALIDATION_V38_18.json",
+  "excluded_checks": "Entire legacy source/tests suite not run; root suite and named UI scripts only."
+}

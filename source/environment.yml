@@ -1,0 +1,29 @@
+name: maize_gs_decision
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.11
+  - numpy
+  - pandas
+  - scipy
+  - matplotlib
+  - scikit-learn
+  - tqdm
+  - tabulate
+  - pyyaml
+  - streamlit
+  - plink2
+  - samtools
+  - poplddecay
+  - gcta
+  - r-base
+  - r-ggplot2
+  - r-missforest
+  - r-data.table
+  - r-circlize
+  - r-cmplot
+  - r-bglr
+  - r-plotly
+  - bioconductor-multtest
+  - bioconductor-snpstats

@@ -1,0 +1,57 @@
+{
+  "version": "38.18",
+  "date": "2026-11-30",
+  "base_version": "38.17",
+  "unit_tests": 444,
+  "new_tests": 45,
+  "ui_smoke_scripts": 8,
+  "unit_result": "444 root tests passed; includes all previous 399 tests and 45 new tests",
+  "new_tests_cover": [
+    "CV-frozen YD/PH/EH decisions, positive reasonable bounds and missing-trait exclusion",
+    "named CK coherent reference vector and equal cultivar weight despite unequal replication",
+    "summary mean/n/sd kept without pseudoreplication; conflicting units/conditions, missing CK traits and invalid policies clarified",
+    "O(n log n) Pareto frontier compared with brute force including ties; explicit yield-first vs Pareto-first ordering",
+    "unique offspring denominators, equal-site parent support, missing-parent and limited evidence labels",
+    "readonly preview, explicit boundary review, immutable idempotent report and changed-rule revisions, artifact tamper rejection",
+    "same frozen control thresholds for independent truth recommendation, common-coverage comparison, truth-only outputs, missing predictions retaining available truth and stale view invalidation",
+    "authorized automatic openpyxl environment preparation, real Excel read plus PNG/table generation, original script/input/request hashes unchanged",
+    "unknown/malformed missing-package diagnostics, no installation without permission, separate sessions, cancelled/failed builds, corrupted manifests and bounded retry"
+  ],
+  "UI": [
+    "ui_control_breeding_smoke.py",
+    "ui_dependency_recovery_smoke.py",
+    "ui_breeding_report_smoke.py",
+    "ui_operation_contract_smoke.py",
+    "ui_question_recovery_smoke.py",
+    "ui_followup_smoke.py",
+    "ui_parent_validation_smoke.py",
+    "ui_code_smoke.py"
+  ],
+  "UI_result": "All eight actual Streamlit AppTest scripts passed; includes explicit edited-boundary review and recovered/installing script cards",
+  "upgrade_result": "Actual v38.17 source fixture -> preflight -> v38.18 update -> idempotent second install -> byte-exact source/compose rollback; original data sentinel unchanged; unknown manual edits rejected. Docker lifecycle mocked.",
+  "frozen_science": {
+    "hash_entries": 99,
+    "unchanged_previous_entries": 94,
+    "previous_entry_changes": [
+      "decision/breeding_reports.py",
+      "decision/parent_validation_service.py"
+    ],
+    "new_entries": [
+      "decision/control_breeding.py",
+      "decision/control_breeding_service.py",
+      "decision/control_breeding_validation.py"
+    ],
+    "pipeline": "Every original source/pipeline file byte-identical to v38.17"
+  },
+  "dependency_test_scope": "Real local Python processes executed authored Excel reading and Matplotlib output scripts. First missing import was simulated with an import blocker. Environment Docker build/manifest transport was mocked; no claim of an actual Docker image built or a production package download performed.",
+  "limits": [
+    "No live production server deployment or Docker execution tested",
+    "No live DeepSeek/provider conversation benchmark",
+    "No actual 350/320 genotype/phenotype or field-control workbook available; all new biological calculations tested using synthetic fixtures",
+    "No biological accuracy or parent general-combining-ability validation claimed",
+    "Current automatic missing-package mapping is openpyxl==3.1.5 only; no arbitrary package installation guarantee",
+    "Truth validation for the new control rule uses a wide table and the frozen candidate cohort; other layouts must be normalized with preserved provenance",
+    "Previous baseline compatibility remains recorded in cumulative manifests; this release directly exercised v38.17 upgrade, not every historical full deployment"
+  ],
+  "excluded_checks": "Entire legacy source/tests suite not run; root suite and named UI scripts only."
+}

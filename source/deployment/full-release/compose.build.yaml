@@ -1,0 +1,9 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      additional_contexts:
+        resource_bundle: ./.resource-context
+      args:
+        BASE_IMAGE: ${GS_FULL_BASE_IMAGE:-maizegs:1.0.0-beta.1}

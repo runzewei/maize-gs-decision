@@ -1,0 +1,13 @@
+# Versions reported by the working server environment on 2026-10-28.
+chromadb==1.5.9
+sentence-transformers==5.7.0
+torch==2.14.1
+transformers==5.18.0
+huggingface-hub==1.33.0
+PyMuPDF==1.28.2
+numpy==2.4.6
+pandas==2.3.3
+onnxruntime==1.30.0
+tokenizers==0.23.2
+protobuf==7.35.1
+socksio==1.0.0
